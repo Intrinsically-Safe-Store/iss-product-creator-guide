@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISS Product Creator — Team Guide</title>
+  <meta name="description" content="Step-by-step team guide for turning supplier product requests into SOP-compliant WooCommerce Drafts using Antigravity and the iss-product-creator skill." />
+  <style>
+    :root {
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --red-700: #b91c1c;
+      --red-500: #ef4444;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--amber-600);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 60px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand:hover {
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--amber-500);
+      color: var(--slate-900);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-links a {
+      color: var(--slate-300);
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--amber-500);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--slate-950) 0%, var(--slate-900) 58%, #1a2844 100%);
+      color: var(--white);
+      padding: 64px 0 56px;
+      border-bottom: 4px solid var(--amber-500);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-500);
+      margin-bottom: 14px;
+    }
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber-500);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 24px;
+      max-width: 720px;
+      font-size: 1.08rem;
+      color: var(--slate-300);
+      line-height: 1.6;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--slate-100);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .hero-badge svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--amber-500);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--amber-500);
+      color: var(--slate-950);
+    }
+    .btn-primary:hover {
+      background: #fbbf24;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .btn-ghost {
+      background: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn-ghost:hover {
+      background: var(--slate-100);
+      transform: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      scroll-margin-top: 68px;
+    }
+    section:nth-of-type(even) {
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber-600);
+      margin-bottom: 6px;
+    }
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+    }
+    .section-header p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--slate-600);
+      font-size: 0.98rem;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.91rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 18px 0;
+    }
+    .callout-amber {
+      background: var(--amber-50);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+    }
+    .callout-emerald {
+      background: var(--emerald-50);
+      border: 1px solid #6ee7b7;
+      color: #064e3b;
+    }
+    .callout-red {
+      background: var(--red-50);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+    .callout strong {
+      font-weight: 700;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--slate-900);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--white);
+      color: var(--slate-900);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Code blocks with copy */
+    .code-wrap {
+      position: relative;
+      margin: 12px 0 18px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--slate-800);
+      background: var(--slate-900);
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--slate-950);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: var(--slate-300);
+      font-weight: 600;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: var(--amber-500);
+      border-color: var(--amber-500);
+      color: var(--slate-950);
+    }
+    .copy-btn.copied {
+      background: var(--emerald-500);
+      border-color: var(--emerald-500);
+      color: var(--white);
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #f8fafc;
+      white-space: pre;
+    }
+
+    /* Inline code */
+    p code, li code, td code, details code {
+      background: var(--slate-100);
+      color: var(--slate-900);
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.84em;
+    }
+
+    /* Setup steps list */
+    .setup-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .setup-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--slate-900);
+      color: var(--amber-500);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .setup-step h3 {
+      margin: 2px 0 4px;
+      font-size: 1.02rem;
+      color: var(--slate-900);
+    }
+    .setup-step p {
+      margin: 0;
+      color: var(--slate-600);
+      font-size: 0.93rem;
+    }
+
+    /* Workflow Timeline */
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 18px;
+      padding: 20px 22px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      align-items: start;
+    }
+    .timeline-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--slate-900);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .timeline-head h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--slate-900);
+    }
+    .timeline-item p {
+      margin: 0;
+      color: var(--slate-600);
+      font-size: 0.93rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .pill-you {
+      background: var(--amber-100);
+      color: #92400e;
+    }
+    .pill-ai {
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+    .pill-danger {
+      background: var(--red-100);
+      color: var(--red-700);
+    }
+
+    /* Guardrail Cards */
+    .guard-card h3 {
+      margin: 10px 0 8px;
+      font-size: 1.08rem;
+      color: var(--slate-900);
+    }
+    .guard-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--slate-600);
+      font-size: 0.91rem;
+    }
+    .guard-card li {
+      margin-bottom: 6px;
+    }
+    .mode-box {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.87rem;
+    }
+    .mode-box-safe {
+      background: var(--emerald-50);
+      border: 1px solid #a7f3d0;
+    }
+    .mode-box-strict {
+      background: var(--red-50);
+      border: 1px solid #fecaca;
+    }
+    .mode-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--slate-900);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.89rem;
+    }
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--slate-900);
+      color: var(--white);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--slate-200);
+      vertical-align: top;
+      color: var(--slate-700);
+    }
+    tr:hover td {
+      background: var(--slate-50);
+    }
+    .mini-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--slate-900);
+    }
+    .mini-cmd span {
+      overflow-wrap: anywhere;
+    }
+    .mini-copy {
+      flex-shrink: 0;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-copy:hover {
+      background: var(--slate-900);
+      color: var(--white);
+      border-color: var(--slate-900);
+    }
+    .mini-copy.copied {
+      background: var(--emerald-600);
+      color: var(--white);
+      border-color: var(--emerald-600);
+    }
+
+    /* Interactive Checklist */
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .progress-badge.complete {
+      background: var(--emerald-600);
+    }
+    .progress-bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--slate-200);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald-500);
+      transition: width 0.2s ease;
+    }
+    .checklist-list {
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-item:hover {
+      border-color: var(--slate-300);
+      background: var(--slate-50);
+    }
+    .check-item.checked {
+      background: var(--emerald-50);
+      border-color: #6ee7b7;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--emerald-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item strong {
+      display: block;
+      color: var(--slate-900);
+      font-size: 0.94rem;
+    }
+    .check-item span {
+      display: block;
+      color: var(--slate-600);
+      font-size: 0.86rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    details.faq-item[open] {
+      border-color: var(--amber-500);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--slate-900);
+      font-size: 0.96rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--amber-600);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+    details.faq-item .faq-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-100);
+      color: var(--slate-600);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--slate-950);
+      color: var(--slate-300);
+      padding: 28px 0;
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--amber-500);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 44px 0 38px;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .timeline-num {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+      .nav-links {
+        gap: 12px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .navbar, .cta-row, .copy-btn, .mini-copy, #reset-checklist {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .hero {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 28px 0;
+      }
+      section {
+        padding: 24px 0;
+        break-inside: avoid;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 18px;
+      }
+      details.faq-item {
+        break-inside: avoid;
+      }
+      .code-wrap pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar" aria-label="Primary navigation">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">IS</span>
+        <span>ISS Product Creator</span>
+      </a>
+      <div class="nav-links">
+        <a href="#setup">Quick Start</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#guardrails">SOP Rules</a>
+        <a href="#cli">CLI Reference</a>
+        <a href="#qa">QA Checklist</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-eyebrow"><span class="hero-dot"></span> Intrinsically Safe Store &bull; Internal Team Playbook</div>
+      <h1>ISS Product Creator — Team Guide</h1>
+      <p class="hero-sub">
+        Turn any Sales or Supplier product request—quote emails, PDF datasheets, assembly drawings, or SKU lists—into a complete, SOP-compliant <strong>WooCommerce Draft</strong> ready for a 60-second review and publish.
+      </p>
+      <div class="badge-row">
+        <span class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Draft-First Safety
+        </span>
+        <span class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          2000&times;2000 Studio Images
+        </span>
+        <span class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          PDF Sanitization
+        </span>
+        <span class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          SOP Validated
+        </span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#setup">Quick Start</a>
+        <a class="btn btn-secondary" href="#prompts">Prompt Templates</a>
+        <a class="btn btn-secondary" href="#qa">60-Sec QA Checklist</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- One-Time Setup -->
+    <section id="setup">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">One-Time Setup</div>
+          <h2>Choose Your Mode &amp; Get Started</h2>
+          <p>
+            Clone the private team skill repository and open it in Antigravity. Antigravity automatically discovers <code>.agents/skills/iss-product-creator/SKILL.md</code> and enforces every SOP rule on every run.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Setup mode tabs" data-tab-group="setup">
+          <button class="tab-btn" role="tab" aria-selected="true" aria-controls="setup-browser" data-tab="setup-browser">Browser Mode (Fastest Start)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="setup-api" data-tab="setup-api">Fast API Mode (~30–60 sec/product)</button>
+        </div>
+
+        <!-- Tab 1: Browser Mode -->
+        <div class="tab-panel active card" id="setup-browser" role="tabpanel" data-panel-group="setup">
+          <div class="callout callout-emerald" style="margin-top: 0;">
+            <div>
+              <strong>No API keys needed.</strong> Browser Mode works immediately with your standard WordPress Admin login at <code>https://cms.intrinsicallysafestore.com/wp-admin/</code>. Antigravity still runs all local image formatting, PDF sanitization, and SOP checks automatically.
+            </div>
+          </div>
+          <ol class="setup-steps">
+            <li class="setup-step">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Install prerequisites</h3>
+                <p>Make sure you have <strong>Antigravity</strong>, <strong>Git</strong>, and <strong>Python 3.10+</strong> installed on your machine.</p>
+              </div>
+            </li>
+            <li class="setup-step">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Clone the private skill repo &amp; install Python tools</h3>
+                <p>Ask your Team Lead for GitHub access to the private repository if you don’t have it yet.</p>
+                <div class="code-wrap">
+                  <div class="code-header"><span>PowerShell / Terminal</span><button class="copy-btn" type="button">Copy</button></div>
+                  <pre>git clone https://github.com/Intrinsically-Safe-Store/iss-product-creator.git
+cd iss-product-creator
+pip install pillow pymupdf numpy</pre>
+                </div>
+              </div>
+            </li>
+            <li class="setup-step">
+              <div class="step-num">3</div>
+              <div>
+                <h3>Open the cloned folder in Antigravity</h3>
+                <p>Opening the root folder automatically loads the <code>iss-product-creator</code> skill, all SOP rules, and the <code>iss_studio.py</code> CLI helper.</p>
+              </div>
+            </li>
+            <li class="setup-step">
+              <div class="step-num">4</div>
+              <div>
+                <h3>Sign in once when prompted</h3>
+                <p>When creating your first draft, Antigravity opens <code>https://cms.intrinsicallysafestore.com/wp-admin/</code> in the browser pane. Complete any security check, sign in with your own WP Admin account, and reply <strong>done</strong> in chat. <em>Never paste passwords into chat.</em></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Tab 2: Fast API Mode -->
+        <div class="tab-panel card" id="setup-api" role="tabpanel" data-panel-group="setup">
+          <div class="callout callout-amber" style="margin-top: 0;">
+            <div>
+              <strong>One-time setup (~3 minutes).</strong> Fast API Mode cuts product creation from ~15 minutes in the browser down to <strong>30–60 seconds</strong> per Draft, including Media uploads, PDFs, TablePress tables, dual COGS, ACF Lead Time, Brand, Dropshipper, and Yoast SEO.
+            </div>
+          </div>
+          <ol class="setup-steps">
+            <li class="setup-step">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Clone the private repo &amp; install Python tools</h3>
+                <div class="code-wrap">
+                  <div class="code-header"><span>PowerShell / Terminal</span><button class="copy-btn" type="button">Copy</button></div>
+                  <pre>git clone https://github.com/Intrinsically-Safe-Store/iss-product-creator.git
+cd iss-product-creator
+pip install pillow pymupdf numpy</pre>
+                </div>
+              </div>
+            </li>
+            <li class="setup-step">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Configure credentials from the private repo</h3>
+                <p>
+                  Follow <code>.agents/skills/iss-product-creator/references/setup_credentials.md</code> inside the private <a href="https://github.com/Intrinsically-Safe-Store/iss-product-creator" target="_blank" rel="noopener">iss-product-creator</a> repo to:
+                </p>
+                <ul style="margin: 8px 0 0; padding-left: 18px; color: var(--slate-600); font-size: 0.91rem;">
+                  <li>Copy <code>.env.example</code> to <code>.env</code> (already gitignored—never commit or share <code>.env</code>).</li>
+                  <li>Add your WooCommerce REST API keys (<code>Read/Write</code>) and WordPress Application Password.</li>
+                  <li>Activate the REST API bridge snippet (<code>references/wpcode_tablepress_rest.php</code> in the private repo) if not already enabled by your Team Lead.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="setup-step">
+              <div class="step-num">3</div>
+              <div>
+                <h3>Verify live API connectivity</h3>
+                <p>Run the built-in health check to verify authentication, catalog lookup, and bridge status:</p>
+                <div class="code-wrap">
+                  <div class="code-header"><span>Verify Connection</span><button class="copy-btn" type="button">Copy</button></div>
+                  <pre>python .agents/skills/iss-product-creator/scripts/iss_studio.py woo-check --query "DC12" --limit 10 --output out/check.json</pre>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="callout callout-amber">
+          <div>
+            <strong>Important CMS URL note:</strong> The public storefront lives at <code>intrinsicallysafestore.com</code> (Next.js). WordPress Admin and the REST API always live at <code>https://cms.intrinsicallysafestore.com</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- End-to-End 6-Step Workflow -->
+    <section id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">End-to-End Process</div>
+          <h2>The 6-Step Product Creation Workflow</h2>
+          <p>Every badge clearly shows what <strong>You</strong> handle versus what <strong>Antigravity</strong> automates—keeping humans focused on QA and final publishing.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-num">1</div>
+            <div>
+              <div class="timeline-head">
+                <h3>Open Workspace &amp; Gather Intake Details</h3>
+                <span class="pill pill-you">You</span>
+              </div>
+              <p>Collect Brand &amp; Supplier name, Product Name, Model/Part Number (PN), SKU, Hazardous-Area Rating, COGS, Selling Price / MSRP, Lead Time, and any supplier PDFs (datasheets, assembly drawings, official certificates, or product photos).</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-num">2</div>
+            <div>
+              <div class="timeline-head">
+                <h3>Paste the Prompt Template &amp; Attach Files</h3>
+                <span class="pill pill-you">You</span>
+              </div>
+              <p>Copy a prompt from the <a href="#prompts">Prompt Templates</a> section below, fill in the product fields, attach your PDFs/photos, and send it in Antigravity. You can even submit multiple products in a single prompt.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-num">3</div>
+            <div>
+              <div class="timeline-head">
+                <h3>Asset Preparation &amp; PDF Sanitization</h3>
+                <span class="pill pill-ai">Antigravity</span>
+              </div>
+              <p>Checks for duplicate SKUs, extracts or pulls official manufacturer photos, formats every image to <code>2000&times;2000 px</code> pure white <code>#FFFFFF</code> under <code>2 MB</code>, sanitizes marketing datasheets (removing supplier logos/contacts/links and stamping the ISS footer), and compresses Ex certificates <em>without altering compliance marks</em>.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-num">4</div>
+            <div>
+              <div class="timeline-head">
+                <h3>Automated SOP &amp; SEO Validation</h3>
+                <span class="pill pill-ai">Antigravity</span>
+              </div>
+              <p>Runs <code>validate-sop</code> to verify Contribution Margin floor (<code>&ge; 20% CM</code>), dot-decimal pricing (no commas or trailing <code>.00</code>), zero external links, intro copy length (<code>&ge; 500</code> chars), exact image dimensions, PDF file sizes, and Green Yoast SEO metadata.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-num">5</div>
+            <div>
+              <div class="timeline-head">
+                <h3>WooCommerce Draft Creation</h3>
+                <span class="pill pill-ai">Antigravity</span>
+              </div>
+              <p>Uploads SEO-renamed images and PDFs, creates the TablePress specification table (<code>[table id=#### /]</code>), populates rewritten HTML copy, sets both COGS fields, adds ACF Lead Time (with <code>+2 to +3</code> business day buffer), assigns Brand, Dropshipper, existing Global Attributes, Cross-sells, and Yoast SEO—saving strictly as a <strong>Draft</strong>.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-num">6</div>
+            <div>
+              <div class="timeline-head">
+                <h3>60-Second QA Review &amp; Publish</h3>
+                <span class="pill pill-you">You</span>
+              </div>
+              <p>Open the Draft edit/preview links Antigravity returns, complete the <a href="#qa">60-Second QA Checklist</a> below, click <strong>Publish</strong> in WooCommerce, and log the live URL in your QA Product Pipeline Sheet.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompt Templates -->
+    <section id="prompts">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Ready to Use</div>
+          <h2>Copy-Paste Prompt Templates</h2>
+          <p>Switch between tabs for creating a new draft, queueing another product in the same chat, or requesting a quick revision before publishing.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Prompt template tabs" data-tab-group="prompts">
+          <button class="tab-btn" role="tab" aria-selected="true" aria-controls="prompt-new" data-tab="prompt-new">New Product Draft</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="prompt-another" data-tab="prompt-another">Add Another (Same Session)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="prompt-revision" data-tab="prompt-revision">Quick Revision</button>
+        </div>
+
+        <div class="tab-panel active" id="prompt-new" role="tabpanel" data-panel-group="prompts">
+          <div class="code-wrap">
+            <div class="code-header"><span>New Product Draft Prompt (attach datasheet, certs &amp; photos)</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>Use the iss-product-creator skill and follow our full Products Procedure to create this product as a DRAFT in WooCommerce (do not publish—I will review first).
+
+Setup preferences:
+- Store CMS: https://cms.intrinsicallysafestore.com (use Fast API Mode if .env is configured, otherwise Browser WP Admin fallback)
+- Images: Format all product photos to 2000x2000 px pure #FFFFFF white background (&lt;2 MB), SEO-rename, and set Title/ALT text
+- PDFs: Sanitize marketing datasheets (--mode datasheet, show preview PNGs) and keep Ex certificates untouched (--mode certificate)
+- Pricing: Follow SOP rules (Regular Price = MSRP/selling price, both COGS fields filled, flag if CM &lt; 20%)
+- Output: WooCommerce Draft only, ready for my 60-second QA review
+
+Product Request:
+- Brand / Supplier: [Brand / Supplier Name]
+- Product Name: [Full Product Name]
+- Model / Part Number: [Model / PN]
+- SKU: [SKU]
+- Hazardous-Area Rating: [e.g., ATEX Zone 1 / IECEx / CSA Class I Div 1 &amp; 2]
+- COGS (Our Price): $[Amount]
+- MSRP / Selling Price: $[Amount]
+- Lead Time: [e.g., 2 weeks ARO]
+- Weight / Dimensions (if known): [lbs / LxWxH in]
+- Datasheet / Certificate Links or Notes: [Paste URLs or write "Attached"]</pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="prompt-another" role="tabpanel" data-panel-group="prompts">
+          <div class="code-wrap">
+            <div class="code-header"><span>Follow-Up Product Prompt (same session)</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>Another product to create (Draft only — do not publish):
+- Brand / Supplier: [Brand / Supplier Name]
+- Product Name: [Product Name]
+- PN / Model: [Part Number]
+- SKU: [SKU]
+- Hazardous-Area Rating: [Certification Rating]
+- Our Price (COGS): $[Amount]
+- Selling Price: $[Amount]
+- Lead Time: [Lead Time]
+- Datasheet / Cert / Images: [Attached or URL]</pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="prompt-revision" role="tabpanel" data-panel-group="prompts">
+          <div class="code-wrap">
+            <div class="code-header"><span>Quick Draft Revision Prompt</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>Update the existing WooCommerce Draft for SKU [SKU] (keep as Draft):
+- Change Regular Price to $[New Price] and confirm CM% is still &ge; 20%
+- Update packaged Weight to [X] lbs and Dimensions to [L]x[W]x[H] in
+- Use HTML &lt;ul&gt;&lt;li&gt; lists for Key Features, Certifications, and Applications so Yoast Readability is Green as well as Yoast SEO
+- Re-run validate-sop and share the updated Draft preview link</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asset & SOP Guardrails -->
+    <section id="guardrails">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Non-Negotiable Standards</div>
+          <h2>Asset &amp; SOP Guardrails</h2>
+          <p>These rules protect brand consistency, SEO quality, profit margin, and hazardous-area compliance on every single product.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Images -->
+          <div class="card guard-card">
+            <span class="pill pill-ai">Images</span>
+            <h3>2000&times;2000 Studio Standard</h3>
+            <ul>
+              <li><strong>Dimensions:</strong> Exact 1:1 square, <code>2000 &times; 2000 px</code>.</li>
+              <li><strong>Background:</strong> Pure white <code>#FFFFFF</code> (or transparent PNG), product centered with balanced margin.</li>
+              <li><strong>File size:</strong> Strictly <code>&lt; 2 MB</code> (target 100–400 KB), no watermarks or text banners.</li>
+              <li><strong>SEO metadata:</strong> Filename <code>[Brand]-[Model]-[Keyword].jpg</code> plus descriptive Title &amp; ALT text.</li>
+              <li><strong>Accuracy rule:</strong> Optional background/lighting cleanup may <em>never</em> alter or invent hardware geometry or labels.</li>
+            </ul>
+          </div>
+
+          <!-- PDFs -->
+          <div class="card guard-card">
+            <span class="pill pill-danger">Two Strict Modes</span>
+            <h3>PDF Sanitization Rules</h3>
+            <div class="mode-box mode-box-safe">
+              <strong>Marketing Datasheets (<code>--mode datasheet</code>)</strong>
+              Strips supplier logos, contacts, and clickable external URLs, drops contact back-pages, stamps the ISS footer, and generates preview PNGs for visual inspection before upload.
+            </div>
+            <div class="mode-box mode-box-strict">
+              <strong>Compliance Certificates (<code>--mode certificate</code>)</strong>
+              ATEX, IECEx, CSA, UL, and DoCs: <strong>NEVER</strong> redact or alter Notified Body marks, certificate numbers, manufacturer legal entity, or signatures. Only strips external clickable link annotations and compresses under <code>2 MB</code>.
+            </div>
+          </div>
+
+          <!-- Pricing & Catalog -->
+          <div class="card guard-card">
+            <span class="pill pill-you">Commercial &amp; Catalog</span>
+            <h3>Pricing &amp; Taxonomy Guardrails</h3>
+            <ul>
+              <li><strong>Price format:</strong> Always use dot decimals (<code>.</code>), never commas, and omit trailing <code>.00</code>.</li>
+              <li><strong>Margin floor:</strong> Protect <code>&ge; 20%</code> Contribution Margin unless approved by the Team Lead.</li>
+              <li><strong>Dual COGS:</strong> Enter COGS in <em>both</em> WooCommerce COGS fields (never exposed publicly).</li>
+              <li><strong>Zero external links:</strong> All PDF &amp; product links must be internal and open in a new tab (<code>target="_blank" rel="noopener"</code>).</li>
+              <li><strong>Locked taxonomy:</strong> Never create new macro categories or Global Attributes without Team Lead approval.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI Reference Table -->
+    <section id="cli">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Automation Toolkit</div>
+          <h2>CLI Reference (<code>iss_studio.py</code>)</h2>
+          <p>Antigravity calls these commands automatically behind the scenes—you can also run any step manually from the root of the private repo.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 150px;">Subcommand</th>
+                <th style="width: 34%;">What It Does</th>
+                <th>Example Command</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>woo-check</code></td>
+                <td>Checks catalog for duplicate SKUs/models and verifies REST API &amp; bridge status.</td>
+                <td>
+                  <div class="mini-cmd"><span>python .agents/skills/iss-product-creator/scripts/iss_studio.py woo-check --query "DC12" --limit 10 --output out/check.json</span><button class="mini-copy" type="button">Copy</button></div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>format-image</code></td>
+                <td>Standardizes product photo to <code>2000&times;2000 px</code>, <code>#FFFFFF</code>, centered, enhanced, <code>&lt; 2 MB</code>.</td>
+                <td>
+                  <div class="mini-cmd"><span>python .agents/skills/iss-product-creator/scripts/iss_studio.py format-image --input raw/photo.jpg --output ready/Product.jpg --remove-bg --enhance --report out/img.json</span><button class="mini-copy" type="button">Copy</button></div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>extract-pdf-imgs</code></td>
+                <td>Extracts embedded high-resolution product photos (<code>&ge; 250 px</code>) from supplier PDFs.</td>
+                <td>
+                  <div class="mini-cmd"><span>python .agents/skills/iss-product-creator/scripts/iss_studio.py extract-pdf-imgs --input raw/datasheet.pdf --out-dir raw/extracted --output out/imgs.json</span><button class="mini-copy" type="button">Copy</button></div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>sanitize-pdf</code></td>
+                <td><code>datasheet</code>: strips supplier logos/links + stamps ISS footer. <code>certificate</code>: compresses <code>&lt; 2 MB</code> untouched.</td>
+                <td>
+                  <div class="mini-cmd"><span>python .agents/skills/iss-product-creator/scripts/iss_studio.py sanitize-pdf --input raw/datasheet.pdf --output ready/Datasheet.pdf --mode datasheet --preview-dir out/pdf_preview --report out/pdf.json</span><button class="mini-copy" type="button">Copy</button></div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>validate-sop</code></td>
+                <td>Audits <code>product_spec.json</code> against CM%, pricing format, links, intro length, images, and PDFs.</td>
+                <td>
+                  <div class="mini-cmd"><span>python .agents/skills/iss-product-creator/scripts/iss_studio.py validate-sop --spec out/product_spec.json --output out/sop_check.json</span><button class="mini-copy" type="button">Copy</button></div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>woo-publish</code></td>
+                <td>Validates spec, uploads media/PDFs, builds TablePress table, saves <strong>Draft</strong>, applies extras &amp; Yoast SEO.</td>
+                <td>
+                  <div class="mini-cmd"><span>python .agents/skills/iss-product-creator/scripts/iss_studio.py woo-publish --spec out/product_spec.json --output out/receipt.json</span><button class="mini-copy" type="button">Copy</button></div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>qa-export</code></td>
+                <td>Appends an 18-column SOP QA tracking row to <code>qa_pipeline_export.csv</code>.</td>
+                <td>
+                  <div class="mini-cmd"><span>python .agents/skills/iss-product-creator/scripts/iss_studio.py qa-export --input out/receipt.json --csv out/qa_pipeline_export.csv</span><button class="mini-copy" type="button">Copy</button></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 60-Second QA Checklist -->
+    <section id="qa">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Before Clicking Publish</div>
+          <h2>Interactive 60-Second QA Checklist</h2>
+          <p>Run through these 6 checks on every WooCommerce Draft before making it live. Progress updates automatically as you check items off.</p>
+        </div>
+
+        <div class="card">
+          <div class="checklist-header">
+            <div class="progress-badge" id="qa-counter">0 / 6 verified</div>
+            <button class="btn btn-ghost" type="button" id="reset-checklist">Reset Checklist</button>
+          </div>
+          <div class="progress-bar-bg" aria-hidden="true">
+            <div class="progress-bar-fill" id="qa-progress-bar"></div>
+          </div>
+
+          <div class="checklist-list" id="qa-list">
+            <label class="check-item">
+              <input type="checkbox" />
+              <div>
+                <strong>1. Commercial fields match the supplier quote</strong>
+                <span>Confirm Regular Price (dot decimal), both COGS fields, SKU, and ACF Lead Time (with +2 to +3 business day buffer).</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" />
+              <div>
+                <strong>2. Weight &amp; shipping dimensions verified</strong>
+                <span>Verify packaged Weight (lbs), L&times;W&times;H (in), and Shipping Class (<code>&lt; $35</code> or heavy freight class if <code>&ge; 40 lbs</code>).</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" />
+              <div>
+                <strong>3. Draft preview checked on desktop &amp; mobile</strong>
+                <span>Verify the <code>2000&times;2000</code> hero image, gallery thumbnails, TablePress spec table, and every downloadable PDF link open cleanly.</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" />
+              <div>
+                <strong>4. No duplicate or overlap with existing Variable product series</strong>
+                <span>Confirm this SKU should be standalone rather than merged as a variation under an existing product series.</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" />
+              <div>
+                <strong>5. Yoast SEO Green &amp; zero external links</strong>
+                <span>Check Yoast SEO score is Green (Good), datasheet has ISS footer only, and certificates remain completely unaltered.</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" />
+              <div>
+                <strong>6. Publish &amp; log in QA Product Pipeline Sheet</strong>
+                <span>Click <strong>Publish</strong> in WooCommerce and record the live product URL in your QA Pipeline tracking sheet.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Troubleshooting & FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Help &amp; Tips</div>
+          <h2>Troubleshooting &amp; FAQ</h2>
+          <p>Quick answers for common onboarding and day-to-day workflow questions.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>I get a 404 or permission error when cloning the repository</summary>
+            <div class="faq-body">
+              The skill repository (<code>Intrinsically-Safe-Store/iss-product-creator</code>) is <strong>private</strong>. Ask your Team Lead to add your GitHub account to the <code>Intrinsically-Safe-Store</code> organization, and make sure Git is signed in with that account (<code>gh auth login</code> or credential manager).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Python says <code>No module named PIL</code> or <code>No module named fitz</code></summary>
+            <div class="faq-body">
+              Install the required packages in the same Python environment Antigravity uses: run <code>pip install pillow pymupdf numpy</code>. If you have multiple Python versions, try <code>python -m pip install pillow pymupdf numpy</code>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Antigravity pauses at a Cloudflare security check or WordPress login screen</summary>
+            <div class="faq-body">
+              That is expected in Browser Mode. Complete the security check and sign in directly in the built-in browser pane at <code>https://cms.intrinsicallysafestore.com/wp-admin/</code>, then reply <strong>done</strong> in chat. Never share passwords in chat. If a WordPress API action returns HTTP 403 due to WAF rules, ask your Team Lead to review the Ray ID in Cloudflare Security Events.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I switch between Browser Mode and Fast API Mode?</summary>
+            <div class="faq-body">
+              No code changes are needed. Simply leave <code>.env</code> unconfigured to run in Browser Mode, or fill in <code>.env</code> (following <code>references/setup_credentials.md</code> in the private repo) and verify with <code>iss_studio.py woo-check</code> to enable Fast API Mode.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I get Green Yoast Readability in addition to Green Yoast SEO?</summary>
+            <div class="faq-body">
+              The classic SOP HTML template uses <code>&lt;p&gt;...&lt;br /&gt;...&lt;/p&gt;</code> blocks, which keeps Yoast <strong>SEO Green</strong> but may trigger a Readability note (<em>“No lists appear on this page”</em>). Ask Antigravity to use HTML <code>&lt;ul&gt;&lt;li&gt;</code> lists for Key Features, Certifications, and Applications—or copy the <strong>Quick Revision</strong> prompt template above.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I accidentally modify live published products or expose secrets?</summary>
+            <div class="faq-body">
+              <code>iss_studio.py woo-publish</code> defaults strictly to <strong>Draft</strong> status and never publishes live without explicit override. Your <code>.env</code> file is listed in <code>.gitignore</code> so API credentials never enter Git history. Always verify supplier docs and certificates using the 60-Second QA Checklist before publishing.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Intrinsically Safe Store</strong> &bull; WooCommerce Product Creator Team Guide
+      </div>
+      <div>
+        Skill repo (private): <a href="https://github.com/Intrinsically-Safe-Store/iss-product-creator" target="_blank" rel="noopener">Intrinsically-Safe-Store/iss-product-creator</a>
+        &nbsp;|&nbsp;
+        Storefront: <a href="https://intrinsicallysafestore.com" target="_blank" rel="noopener">intrinsicallysafestore.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Interactive Tabs
+      document.querySelectorAll('[data-tab-group]').forEach(function (bar) {
+        var group = bar.getAttribute('data-tab-group');
+        var buttons = bar.querySelectorAll('.tab-btn');
+        var panels = document.querySelectorAll('[data-panel-group="' + group + '"]');
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-tab');
+            buttons.forEach(function (b) {
+              b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+            });
+            panels.forEach(function (p) {
+              p.classList.toggle('active', p.id === targetId);
+            });
+          });
+        });
+      });
+
+      // Clipboard helper with fallback
+      function copyText(text, btn, originalLabel) {
+        function done() {
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = originalLabel;
+            btn.classList.remove('copied');
+          }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text);
+            done();
+          });
+        } else {
+          fallbackCopy(text);
+          done();
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Copy buttons on code blocks
+      document.querySelectorAll('.code-wrap .copy-btn').forEach(function (btn) {
+        var label = btn.textContent;
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('.code-wrap').querySelector('pre');
+          if (pre) copyText(pre.textContent, btn, label);
+        });
+      });
+
+      // Copy buttons in CLI table
+      document.querySelectorAll('.mini-cmd .mini-copy').forEach(function (btn) {
+        var label = btn.textContent;
+        btn.addEventListener('click', function () {
+          var span = btn.closest('.mini-cmd').querySelector('span');
+          if (span) copyText(span.textContent, btn, label);
+        });
+      });
+
+      // Interactive 60-Second QA Checklist
+      var list = document.getElementById('qa-list');
+      var counter = document.getElementById('qa-counter');
+      var barFill = document.getElementById('qa-progress-bar');
+      var resetBtn = document.getElementById('reset-checklist');
+
+      function updateChecklist() {
+        var items = list.querySelectorAll('.check-item');
+        var total = items.length;
+        var checked = 0;
+        items.forEach(function (item) {
+          var cb = item.querySelector('input[type="checkbox"]');
+          if (cb.checked) {
+            checked++;
+            item.classList.add('checked');
+          } else {
+            item.classList.remove('checked');
+          }
+        });
+        counter.textContent = checked + ' / ' + total + ' verified';
+        counter.classList.toggle('complete', checked === total && total > 0);
+        barFill.style.width = total > 0 ? Math.round((checked / total) * 100) + '%' : '0%';
+      }
+
+      if (list) {
+        list.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+          cb.addEventListener('change', updateChecklist);
+        });
+        resetBtn.addEventListener('click', function () {
+          list.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+            cb.checked = false;
+          });
+          updateChecklist();
+        });
+        updateChecklist();
+      }
+    })();
+  </script>
+</body>
+</html>
